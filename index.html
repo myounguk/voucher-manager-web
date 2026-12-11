@@ -10,137 +10,421 @@
 
     body {
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
       background: #f1f5f9;
-      font-family: "맑은 고딕", Arial, sans-serif;
       color: #243247;
+      font-family: "맑은 고딕", Arial, sans-serif;
     }
 
-    .card {
-      width: min(100%, 420px);
-      padding: 32px;
-      border-radius: 18px;
-      background: #fff;
-      box-shadow: 0 10px 30px rgba(30, 60, 90, 0.12);
+    [hidden] { display: none !important; }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
     .brand {
       color: #4472c4;
       font-weight: bold;
-      text-align: center;
-      letter-spacing: 1px;
     }
 
     h1 {
-      margin: 10px 0;
-      text-align: center;
-      font-size: 25px;
+      margin: 5px 0 0;
+      font-size: 26px;
     }
 
-    .subtitle {
-      margin: 0 0 24px;
-      text-align: center;
-      color: #68778a;
-      font-size: 14px;
+    h2 {
+      margin-top: 0;
+      font-size: 19px;
+    }
+
+    .card {
+      margin-bottom: 16px;
+      padding: 20px;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 3px 14px rgba(30, 60, 90, .08);
+    }
+
+    .login-card {
+      max-width: 420px;
+      margin: 30px auto;
     }
 
     label {
       display: block;
-      margin: 16px 0 6px;
+      margin-bottom: 12px;
       font-size: 14px;
       font-weight: bold;
     }
 
-    input {
+    input, select {
       width: 100%;
-      padding: 12px;
-      border: 1px solid #ccd5e0;
-      border-radius: 8px;
-      font-size: 16px;
+      margin-top: 6px;
+      padding: 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: white;
+      font: inherit;
     }
 
     button {
-      width: 100%;
-      margin-top: 20px;
-      padding: 13px;
+      padding: 10px 14px;
       border: 0;
-      border-radius: 8px;
+      border-radius: 7px;
       background: #4472c4;
       color: white;
-      font-size: 16px;
+      font: inherit;
       font-weight: bold;
       cursor: pointer;
     }
 
     button:disabled {
-      opacity: 0.6;
+      opacity: .6;
       cursor: wait;
     }
 
-    button.secondary {
-      background: #6b7788;
+    .secondary {
+      background: #66758a;
     }
 
-    .status {
+    .danger {
+      background: #c44747;
+    }
+
+    .small-button {
+      padding: 7px 9px;
+      font-size: 13px;
+    }
+
+    .user-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .message {
       min-height: 22px;
-      margin: 14px 0 0;
-      text-align: center;
       color: #39744a;
       font-size: 14px;
     }
 
-    .status.error {
+    .message.error {
       color: #c0392b;
     }
 
-    [hidden] {
-      display: none !important;
+    .warning {
+      padding: 12px;
+      border-radius: 8px;
+      background: #fff7dc;
+      color: #795d00;
+      font-size: 14px;
     }
 
-    #userPanel {
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab {
+      flex: 1;
+      background: #aab4c2;
+    }
+
+    .tab.active {
+      background: #4472c4;
+    }
+
+    .tab.disabled-tab.active {
+      background: #70ad47;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .summary-box {
+      padding: 15px;
+      border-radius: 10px;
+      background: white;
       text-align: center;
+      box-shadow: 0 3px 14px rgba(30, 60, 90, .06);
+    }
+
+    .summary-box span {
+      display: block;
+      margin-bottom: 7px;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .summary-box strong {
+      font-size: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.4fr;
+      gap: 12px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .list-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filters input,
+    .filters select {
+      width: auto;
+      min-width: 140px;
+      margin: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 9px 7px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #edf3fb;
+      white-space: nowrap;
+    }
+
+    td select {
+      min-width: 95px;
+      margin: 0;
+      padding: 7px;
+    }
+
+    td input[type="date"] {
+      min-width: 135px;
+      margin: 0;
+      padding: 7px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 700px) {
+      .wrap { padding: 12px; }
+      header { align-items: flex-start; }
+      h1 { font-size: 21px; }
+      .summary { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .form-grid label:first-child,
+      .form-grid .full { grid-column: 1 / -1; }
+      .user-area { flex-direction: column; align-items: flex-end; }
+      .tabs { flex-direction: column; }
     }
   </style>
 </head>
 
 <body>
-  <main class="card">
-    <div class="brand">스포츠산업연구소</div>
-    <h1>바우처 쿠폰 관리</h1>
-    <p class="subtitle">본인 계정으로 로그인하세요.</p>
+  <main class="wrap">
+    <header>
+      <div>
+        <div class="brand">스포츠산업연구소</div>
+        <h1>바우처 쿠폰 관리</h1>
+      </div>
 
-    <form id="loginForm">
-      <label for="email">이메일</label>
-      <input
-        id="email"
-        type="email"
-        autocomplete="username"
-        required
-      >
+      <div class="user-area">
+        <span id="userEmail"></span>
+        <button id="logoutButton" class="secondary" type="button" hidden>
+          로그아웃
+        </button>
+      </div>
+    </header>
 
-      <label for="password">비밀번호</label>
-      <input
-        id="password"
-        type="password"
-        autocomplete="current-password"
-        required
-      >
+    <section id="loginPanel" class="card login-card">
+      <h2>로그인</h2>
+      <form id="loginForm">
+        <label>
+          이메일
+          <input id="email" type="email" autocomplete="username" required>
+        </label>
 
-      <button id="loginButton" type="submit">로그인</button>
-    </form>
+        <label>
+          비밀번호
+          <input id="password" type="password"
+                 autocomplete="current-password" required>
+        </label>
 
-    <p id="status" class="status" role="status" aria-live="polite"></p>
+        <button id="loginButton" type="submit">로그인</button>
+      </form>
+      <p id="loginMessage" class="message" aria-live="polite"></p>
+    </section>
 
-    <section id="userPanel" hidden>
-      <h2>로그인 연결 완료</h2>
-      <p id="welcome"></p>
-      <p>다음 단계에서 쿠폰 관리 화면을 연결합니다.</p>
-      <button id="logoutButton" class="secondary" type="button">
-        로그아웃
-      </button>
+    <section id="appPanel" hidden>
+      <p class="warning">
+        현재 엑셀 장부와 웹앱은 아직 동기화되지 않았습니다.
+        자료 이관이 끝날 때까지는 가상 자료로만 시험해 주세요.
+      </p>
+
+      <p id="appMessage" class="message" aria-live="polite"></p>
+
+      <div class="tabs">
+        <button class="tab active" data-kind="general" type="button">
+          일반 바우처
+        </button>
+        <button class="tab disabled-tab" data-kind="disabled" type="button">
+          장애인 바우처
+        </button>
+      </div>
+
+      <div class="summary">
+        <div class="summary-box">
+          <span>등록 학생</span>
+          <strong id="studentCount">0명</strong>
+        </div>
+        <div class="summary-box">
+          <span>사용전 쿠폰</span>
+          <strong id="beforeCount">0장</strong>
+        </div>
+        <div class="summary-box">
+          <span>사용후 쿠폰</span>
+          <strong id="afterCount">0장</strong>
+        </div>
+        <div class="summary-box">
+          <span>달성률</span>
+          <strong id="achievement">0.0%</strong>
+        </div>
+      </div>
+
+      <section class="card">
+        <h2>쿠폰 등록 — <span id="kindLabel">일반 바우처</span></h2>
+
+        <form id="couponForm">
+          <div class="form-grid">
+            <label>
+              학생 이름
+              <input id="studentName" maxlength="60" required>
+            </label>
+
+            <label>
+              대상 연도
+              <input id="targetYear" type="number"
+                     min="2000" max="2100" required>
+            </label>
+
+            <label>
+              수강월
+              <select id="targetMonth" required>
+                <option value="1">1월</option>
+                <option value="2">2월</option>
+                <option value="3">3월</option>
+                <option value="4">4월</option>
+                <option value="5">5월</option>
+                <option value="6">6월</option>
+                <option value="7">7월</option>
+                <option value="8">8월</option>
+                <option value="9">9월</option>
+                <option value="10">10월</option>
+                <option value="11">11월</option>
+                <option value="12">12월</option>
+              </select>
+            </label>
+
+            <label>
+              발급일
+              <input id="issueDate" type="date" required>
+            </label>
+
+            <label class="full">
+              비고
+              <input id="note" maxlength="200">
+            </label>
+          </div>
+
+          <button id="addButton" type="submit">쿠폰 등록</button>
+          <span>새 쿠폰 상태는 ‘사용전’으로 등록됩니다.</span>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="list-heading">
+          <h2>쿠폰 목록</h2>
+
+          <div class="filters">
+            <input id="searchBox" placeholder="학생 이름 또는 쿠폰번호 검색">
+
+            <select id="yearFilter">
+              <option value="all">전체 연도</option>
+            </select>
+
+            <select id="statusFilter">
+              <option value="all">전체 상태</option>
+              <option value="미결제">미결제</option>
+              <option value="사용전">사용전</option>
+              <option value="사용후">사용후</option>
+            </select>
+
+            <button id="refreshButton" class="secondary" type="button">
+              새로고침
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>쿠폰번호</th>
+                <th>학생</th>
+                <th>대상월</th>
+                <th>발급일</th>
+                <th>상태</th>
+                <th>사용일</th>
+                <th>비고</th>
+                <th>작업</th>
+              </tr>
+            </thead>
+            <tbody id="voucherRows"></tbody>
+          </table>
+        </div>
+
+        <p id="emptyMessage" hidden>표시할 쿠폰이 없습니다.</p>
+      </section>
     </section>
   </main>
 
@@ -156,7 +440,20 @@
     } from
       "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-    // Firebase Console에서 voucher-web 앱의 실제 설정값을 입력하세요.
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      serverTimestamp
+    } from
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // 여기에 현재 index.html의 firebaseConfig 값을 그대로 사용하세요.
     const firebaseConfig = {
   apiKey: "AIzaSyAAUGqdN7WXOXy_Hsgc5xZCswIc0rAwFLU",
   authDomain: "voucher-manager-ebf50.firebaseapp.com",
@@ -169,76 +466,483 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    const db = getFirestore(app);
 
-    const loginForm = document.getElementById("loginForm");
-    const loginButton = document.getElementById("loginButton");
-    const statusElement = document.getElementById("status");
-    const userPanel = document.getElementById("userPanel");
-    const welcomeElement = document.getElementById("welcome");
-    const logoutButton = document.getElementById("logoutButton");
+    let activeKind = "general";
+    let vouchers = [];
 
-    function setStatus(message, isError = false) {
-      statusElement.textContent = message;
-      statusElement.classList.toggle("error", isError);
+    const loginPanel = document.getElementById("loginPanel");
+    const appPanel = document.getElementById("appPanel");
+    const appMessage = document.getElementById("appMessage");
+
+    function todayLocal() {
+      const date = new Date();
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
     }
 
-    function getErrorMessage(code) {
-      switch (code) {
-        case "auth/invalid-credential":
-        case "auth/wrong-password":
-        case "auth/user-not-found":
-          return "이메일 또는 비밀번호를 확인하세요.";
-        case "auth/invalid-email":
-          return "이메일 형식을 확인하세요.";
-        case "auth/too-many-requests":
-          return "로그인 시도가 많습니다. 잠시 후 다시 시도하세요.";
-        case "auth/unauthorized-domain":
-          return "Firebase 인증 설정에 GitHub Pages 도메인을 추가해야 합니다.";
-        case "auth/operation-not-allowed":
-          return "Firebase에서 이메일/비밀번호 로그인이 활성화되어 있는지 확인하세요.";
-        default:
-          return "로그인 오류: " + code;
+    function setLoginMessage(text, isError = false) {
+      const element = document.getElementById("loginMessage");
+      element.textContent = text;
+      element.classList.toggle("error", isError);
+    }
+
+    function setAppMessage(text, isError = false) {
+      appMessage.textContent = text;
+      appMessage.classList.toggle("error", isError);
+    }
+
+    function errorText(error) {
+      console.error(error);
+
+      if (error.code === "permission-denied") {
+        return "Firestore 접근이 거부되었습니다. 보안 규칙의 UID와 로그인 계정을 확인하세요.";
       }
+
+      if (error.code === "auth/invalid-credential") {
+        return "이메일 또는 비밀번호를 확인하세요.";
+      }
+
+      return `오류가 발생했습니다: ${error.code || error.message}`;
     }
 
-    loginForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
+    function kindName(kind) {
+      return kind === "general" ? "일반 바우처" : "장애인 바우처";
+    }
 
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
+    function normalizeName(value) {
+      return String(value || "")
+        .trim()
+        .replace(/\s+/g, "")
+        .toLocaleLowerCase("ko");
+    }
 
-      loginButton.disabled = true;
-      setStatus("로그인 확인 중...");
+    function makeCouponNo(kind, year, month) {
+      const letter = kind === "general" ? "G" : "D";
+      const prefix =
+        `BV-${letter}-${year}-${String(month).padStart(2, "0")}-`;
+
+      let maxSerial = 0;
+
+      for (const voucher of vouchers) {
+        const code = String(voucher.couponNo || voucher.id || "");
+
+        if (code.startsWith(prefix)) {
+          const serial = Number(code.slice(prefix.length));
+          if (Number.isInteger(serial) && serial > maxSerial) {
+            maxSerial = serial;
+          }
+        }
+      }
+
+      return prefix + String(maxSerial + 1).padStart(6, "0");
+    }
+
+    async function loadVouchers(showMessage = true) {
+      if (showMessage) setAppMessage("쿠폰 자료를 불러오는 중...");
 
       try {
-        await signInWithEmailAndPassword(auth, email, password);
+        const snapshot = await getDocs(collection(db, "vouchers"));
+
+        vouchers = snapshot.docs.map((item) => {
+          const data = item.data();
+          return {
+            ...data,
+            id: item.id,
+            couponNo: data.couponNo || item.id
+          };
+        });
+
+        renderAll();
+
+        if (showMessage) {
+          setAppMessage(`쿠폰 자료 ${vouchers.length}건을 불러왔습니다.`);
+        }
+
+        return true;
       } catch (error) {
-        console.error(error);
-        setStatus(getErrorMessage(error.code), true);
-      } finally {
-        loginButton.disabled = false;
+        setAppMessage(errorText(error), true);
+        return false;
       }
+    }
+
+    function renderYearFilter() {
+      const select = document.getElementById("yearFilter");
+      const previous = select.value || "all";
+
+      const years = [
+        ...new Set(
+          vouchers
+            .filter((item) => item.kind === activeKind)
+            .map((item) => Number(item.year))
+            .filter((year) => Number.isInteger(year))
+        )
+      ].sort((a, b) => b - a);
+
+      select.replaceChildren();
+
+      const allOption = document.createElement("option");
+      allOption.value = "all";
+      allOption.textContent = "전체 연도";
+      select.appendChild(allOption);
+
+      for (const year of years) {
+        const option = document.createElement("option");
+        option.value = String(year);
+        option.textContent = `${year}년`;
+        select.appendChild(option);
+      }
+
+      if ([...select.options].some((option) => option.value === previous)) {
+        select.value = previous;
+      }
+    }
+
+    function renderSummary() {
+      const records = vouchers.filter((item) => item.kind === activeKind);
+
+      const studentNames = new Set(
+        records
+          .map((item) => normalizeName(item.studentName))
+          .filter(Boolean)
+      );
+
+      const before = records.filter((item) => item.status === "사용전").length;
+      const after = records.filter((item) => item.status === "사용후").length;
+      const denominator = before + after;
+      const rate = denominator === 0 ? 0 : (after / denominator) * 100;
+
+      document.getElementById("studentCount").textContent =
+        `${studentNames.size}명`;
+      document.getElementById("beforeCount").textContent = `${before}장`;
+      document.getElementById("afterCount").textContent = `${after}장`;
+      document.getElementById("achievement").textContent =
+        `${rate.toFixed(1)}%`;
+    }
+
+    function makeCell(text) {
+      const cell = document.createElement("td");
+      cell.textContent = text;
+      return cell;
+    }
+
+    function renderList() {
+      const tbody = document.getElementById("voucherRows");
+      tbody.replaceChildren();
+
+      const search = normalizeName(
+        document.getElementById("searchBox").value
+      );
+      const yearValue = document.getElementById("yearFilter").value;
+      const statusValue = document.getElementById("statusFilter").value;
+
+      const rows = vouchers
+        .filter((item) => item.kind === activeKind)
+        .filter((item) =>
+          yearValue === "all" || String(item.year) === yearValue
+        )
+        .filter((item) =>
+          statusValue === "all" || item.status === statusValue
+        )
+        .filter((item) => {
+          if (!search) return true;
+          const text = normalizeName(
+            `${item.couponNo} ${item.studentName} ${item.note || ""}`
+          );
+          return text.includes(search);
+        })
+        .sort((a, b) =>
+          Number(b.year) - Number(a.year) ||
+          Number(b.month) - Number(a.month) ||
+          String(a.studentName || "").localeCompare(
+            String(b.studentName || ""), "ko"
+          )
+        );
+
+      for (const item of rows) {
+        const tr = document.createElement("tr");
+
+        tr.appendChild(makeCell(item.couponNo || item.id || ""));
+        tr.appendChild(makeCell(item.studentName || ""));
+        tr.appendChild(makeCell(
+          `${item.year || ""}년 ${item.month || ""}월`
+        ));
+        tr.appendChild(makeCell(item.issueDate || "미기록"));
+
+        const statusCell = document.createElement("td");
+        const statusSelect = document.createElement("select");
+
+        for (const status of ["미결제", "사용전", "사용후"]) {
+          const option = document.createElement("option");
+          option.value = status;
+          option.textContent = status;
+          statusSelect.appendChild(option);
+        }
+
+        statusSelect.value =
+          ["미결제", "사용전", "사용후"].includes(item.status)
+            ? item.status
+            : "사용전";
+
+        statusCell.appendChild(statusSelect);
+        tr.appendChild(statusCell);
+
+        const dateCell = document.createElement("td");
+        const usedDateInput = document.createElement("input");
+        usedDateInput.type = "date";
+        usedDateInput.value = /^\d{4}-\d{2}-\d{2}$/.test(item.usedDate || "")
+          ? item.usedDate
+          : "";
+        dateCell.appendChild(usedDateInput);
+        tr.appendChild(dateCell);
+
+        tr.appendChild(makeCell(item.note || ""));
+
+        const actionCell = document.createElement("td");
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const saveButton = document.createElement("button");
+        saveButton.type = "button";
+        saveButton.className = "small-button";
+        saveButton.textContent = "저장";
+
+        saveButton.addEventListener("click", async () => {
+          saveButton.disabled = true;
+
+          try {
+            const status = statusSelect.value;
+            let usedDate = usedDateInput.value;
+
+            if (status === "사용후" && !usedDate) {
+              usedDate = todayLocal();
+            }
+
+            if (status !== "사용후") {
+              usedDate = "";
+            }
+
+            await updateDoc(doc(db, "vouchers", item.id), {
+              status,
+              usedDate,
+              updatedAt: serverTimestamp()
+            });
+
+            item.status = status;
+            item.usedDate = usedDate;
+            renderAll();
+            setAppMessage(`${item.couponNo} 상태를 저장했습니다.`);
+          } catch (error) {
+            setAppMessage(errorText(error), true);
+          } finally {
+            saveButton.disabled = false;
+          }
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "small-button danger";
+        deleteButton.textContent = "삭제";
+
+        deleteButton.addEventListener("click", async () => {
+          if (!confirm(`${item.couponNo} 쿠폰을 삭제할까요?`)) return;
+
+          deleteButton.disabled = true;
+
+          try {
+            await deleteDoc(doc(db, "vouchers", item.id));
+            vouchers = vouchers.filter((voucher) => voucher.id !== item.id);
+            renderAll();
+            setAppMessage(`${item.couponNo} 쿠폰을 삭제했습니다.`);
+          } catch (error) {
+            setAppMessage(errorText(error), true);
+            deleteButton.disabled = false;
+          }
+        });
+
+        actions.append(saveButton, deleteButton);
+        actionCell.appendChild(actions);
+        tr.appendChild(actionCell);
+        tbody.appendChild(tr);
+      }
+
+      document.getElementById("emptyMessage").hidden = rows.length !== 0;
+    }
+
+    function renderAll() {
+      document.getElementById("kindLabel").textContent = kindName(activeKind);
+
+      document.querySelectorAll(".tab").forEach((button) => {
+        button.classList.toggle(
+          "active",
+          button.dataset.kind === activeKind
+        );
+      });
+
+      renderYearFilter();
+      renderSummary();
+      renderList();
+    }
+
+    document.getElementById("loginForm").addEventListener(
+      "submit",
+      async (event) => {
+        event.preventDefault();
+
+        const button = document.getElementById("loginButton");
+        button.disabled = true;
+        setLoginMessage("로그인 확인 중...");
+
+        try {
+          await signInWithEmailAndPassword(
+            auth,
+            document.getElementById("email").value.trim(),
+            document.getElementById("password").value
+          );
+          setLoginMessage("");
+        } catch (error) {
+          setLoginMessage(errorText(error), true);
+        } finally {
+          button.disabled = false;
+        }
+      }
+    );
+
+    document.getElementById("logoutButton").addEventListener(
+      "click",
+      async () => {
+        try {
+          await signOut(auth);
+        } catch (error) {
+          setAppMessage(errorText(error), true);
+        }
+      }
+    );
+
+    document.querySelectorAll(".tab").forEach((button) => {
+      button.addEventListener("click", () => {
+        activeKind = button.dataset.kind;
+        renderAll();
+      });
     });
 
-    onAuthStateChanged(auth, (user) => {
+    document.getElementById("searchBox").addEventListener(
+      "input", renderList
+    );
+    document.getElementById("yearFilter").addEventListener(
+      "change", renderList
+    );
+    document.getElementById("statusFilter").addEventListener(
+      "change", renderList
+    );
+    document.getElementById("refreshButton").addEventListener(
+      "click", () => loadVouchers()
+    );
+
+    document.getElementById("targetYear").value =
+      String(new Date().getFullYear());
+    document.getElementById("targetMonth").value =
+      String(new Date().getMonth() + 1);
+    document.getElementById("issueDate").value = todayLocal();
+
+    document.getElementById("couponForm").addEventListener(
+      "submit",
+      async (event) => {
+        event.preventDefault();
+
+        const addButton = document.getElementById("addButton");
+        const studentName =
+          document.getElementById("studentName").value.trim();
+        const year = Number(document.getElementById("targetYear").value);
+        const month = Number(document.getElementById("targetMonth").value);
+        const issueDate = document.getElementById("issueDate").value;
+        const note = document.getElementById("note").value.trim();
+
+        if (!studentName || !Number.isInteger(year) ||
+            month < 1 || month > 12 || !issueDate) {
+          setAppMessage("학생 이름, 연도, 월, 발급일을 확인해 주세요.", true);
+          return;
+        }
+
+        addButton.disabled = true;
+
+        try {
+          // 최신 자료를 다시 읽은 뒤 중복과 쿠폰번호를 확인
+          const loaded = await loadVouchers(false);
+          if (!loaded) return;
+
+          const duplicate = vouchers.some((item) =>
+            item.kind === activeKind &&
+            normalizeName(item.studentName) === normalizeName(studentName) &&
+            Number(item.year) === year &&
+            Number(item.month) === month
+          );
+
+          if (duplicate) {
+            setAppMessage(
+              "같은 바우처 종류에 학생·연도·월이 같은 쿠폰이 이미 있습니다.",
+              true
+            );
+            return;
+          }
+
+          const couponNo = makeCouponNo(activeKind, year, month);
+          const voucherRef = doc(db, "vouchers", couponNo);
+          const existing = await getDoc(voucherRef);
+
+          if (existing.exists()) {
+            setAppMessage(
+              "쿠폰번호가 이미 사용 중입니다. 새로고침 후 다시 시도해 주세요.",
+              true
+            );
+            return;
+          }
+
+          await setDoc(voucherRef, {
+            kind: activeKind,
+            couponNo,
+            studentName,
+            year,
+            month,
+            issueDate,
+            status: "사용전",
+            usedDate: "",
+            note,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+
+          const refreshed = await loadVouchers(false);
+
+          document.getElementById("studentName").value = "";
+          document.getElementById("note").value = "";
+
+          if (refreshed) {
+            setAppMessage(`쿠폰을 등록했습니다: ${couponNo}`);
+          }
+        } catch (error) {
+          setAppMessage(errorText(error), true);
+        } finally {
+          addButton.disabled = false;
+        }
+      }
+    );
+
+    onAuthStateChanged(auth, async (user) => {
       if (user) {
-        loginForm.hidden = true;
-        userPanel.hidden = false;
-        welcomeElement.textContent =
-          `${user.email || "사용자"} 계정으로 로그인되었습니다.`;
-        setStatus("");
+        loginPanel.hidden = true;
+        appPanel.hidden = false;
+        document.getElementById("userEmail").textContent = user.email || "";
+        document.getElementById("logoutButton").hidden = false;
+        await loadVouchers();
       } else {
-        loginForm.hidden = false;
-        userPanel.hidden = true;
-      }
-    });
-
-    logoutButton.addEventListener("click", async () => {
-      try {
-        await signOut(auth);
-      } catch (error) {
-        console.error(error);
-        setStatus("로그아웃 중 오류가 발생했습니다.", true);
+        loginPanel.hidden = false;
+        appPanel.hidden = true;
+        document.getElementById("userEmail").textContent = "";
+        document.getElementById("logoutButton").hidden = true;
+        vouchers = [];
       }
     });
   </script>
