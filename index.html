@@ -608,6 +608,227 @@
       cell.textContent = text;
       return cell;
     }
+    function drawShareCardRoundRect(ctx, x, y, width, height, radius, color) {
+  const r = Math.min(radius, width / 2, height / 2);
+
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + width, y, x + width, y + height, r);
+  ctx.arcTo(x + width, y + height, x, y + height, r);
+  ctx.arcTo(x, y + height, x, y, r);
+  ctx.arcTo(x, y, x + width, y, r);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function drawShareCardText(
+  ctx, value, x, y, maxWidth, baseSize, minSize, weight, color
+) {
+  let text = String(value ?? "");
+  let fontSize = baseSize;
+  const fontFamily = '"맑은 고딕", Arial, sans-serif';
+
+  ctx.font = `${weight} ${fontSize}px ${fontFamily}`;
+
+  while (ctx.measureText(text).width > maxWidth && fontSize > minSize) {
+    fontSize = Math.max(minSize, fontSize - 2);
+    ctx.font = `${weight} ${fontSize}px ${fontFamily}`;
+  }
+
+  if (ctx.measureText(text).width > maxWidth) {
+    const characters = Array.from(text);
+
+    while (
+      characters.length > 0 &&
+      ctx.measureText(`${characters.join("")}…`).width > maxWidth
+    ) {
+      characters.pop();
+    }
+
+    text = characters.length ? `${characters.join("")}…` : "…";
+  }
+
+  ctx.fillStyle = color;
+  ctx.fillText(text, x, y);
+}
+
+function drawShareCardField(ctx, label, value, y) {
+  ctx.textAlign = "left";
+  ctx.font = '600 25px "맑은 고딕", Arial, sans-serif';
+  ctx.fillStyle = "#64748b";
+  ctx.fillText(label, 150, y);
+
+  drawShareCardText(
+    ctx, value, 150, y + 58, 780, 42, 26, "700", "#243247"
+  );
+}
+
+function drawShareCardDivider(ctx, y) {
+  ctx.beginPath();
+  ctx.moveTo(150, y);
+  ctx.lineTo(930, y);
+  ctx.strokeStyle = "#e2e8f0";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+}
+
+async function createVoucherPngBlob(voucher) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 1350;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    throw new Error("쿠폰 이미지 생성용 화면을 만들 수 없습니다.");
+  }
+
+  const accent =
+    voucher.kind === "disabled" ? "#70ad47" : "#4472c4";
+
+  ctx.fillStyle = "#eef3f8";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  drawShareCardRoundRect(ctx, 60, 60, 960, 1230, 34, "#ffffff");
+  drawShareCardRoundRect(ctx, 60, 60, 960, 290, 34, accent);
+
+  // 머리 부분 아래쪽을 반듯하게 정리
+  ctx.fillStyle = accent;
+  ctx.fillRect(60, 235, 960, 115);
+
+  ctx.textAlign = "center";
+  drawShareCardText(
+    ctx, "스포츠산업연구소", 540, 145, 850, 38, 28, "700", "#ffffff"
+  );
+  drawShareCardText(
+    ctx, "바우처 쿠폰", 540, 225, 850, 60, 42, "700", "#ffffff"
+  );
+  drawShareCardText(
+    ctx, kindName(voucher.kind), 540, 300, 850, 32, 24, "700", "#ffffff"
+  );
+
+  drawShareCardField(ctx, "학생", voucher.studentName || "미기록", 415);
+  drawShareCardDivider(ctx, 535);
+
+  drawShareCardField(
+    ctx,
+    "대상월",
+    `${voucher.year || ""}년 ${voucher.month || ""}월`,
+    570
+  );
+  drawShareCardDivider(ctx, 690);
+
+  drawShareCardField(ctx, "발급일", voucher.issueDate || "미기록", 725);
+  drawShareCardDivider(ctx, 845);
+
+  drawShareCardField(ctx, "상태", voucher.status || "미기록", 880);
+  drawShareCardDivider(ctx, 1000);
+
+  drawShareCardField(ctx, "사용일", voucher.usedDate || "미기록", 1035);
+  drawShareCardDivider(ctx, 1155);
+
+  ctx.textAlign = "center";
+  ctx.font = '600 22px "맑은 고딕", Arial, sans-serif';
+  ctx.fillStyle = "#64748b";
+  ctx.fillText("쿠폰번호", 540, 1205);
+
+  drawShareCardText(
+    ctx,
+    voucher.couponNo || voucher.id || "",
+    540,
+    1255,
+    850,
+    32,
+    22,
+    "700",
+    accent
+  );
+
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => {
+      if (blob) {
+        resolve(blob);
+      } else {
+        reject(new Error("쿠폰 PNG 이미지를 만들지 못했습니다."));
+      }
+    }, "image/png");
+  });
+}
+
+function downloadVoucherPng(blob, fileName) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = fileName;
+  link.style.display = "none";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function shareVoucherImage(voucher, button) {
+  button.disabled = true;
+
+  try {
+    const blob = await createVoucherPngBlob(voucher);
+    const safeCouponNo = String(
+      voucher.couponNo || voucher.id || "voucher"
+    ).replace(/[^\w-]/g, "_");
+    const fileName = `${safeCouponNo}.png`;
+
+    let sharedFile = false;
+
+    if (
+      typeof File !== "undefined" &&
+      typeof navigator.share === "function" &&
+      typeof navigator.canShare === "function"
+    ) {
+      const file = new File([blob], fileName, { type: "image/png" });
+
+      try {
+        sharedFile = navigator.canShare({ files: [file] });
+      } catch {
+        sharedFile = false;
+      }
+
+      if (sharedFile) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: `${voucher.couponNo || "바우처"} 쿠폰`
+          });
+
+          setAppMessage(
+            "공유가 끝났습니다. 카카오톡에서 최종 전송 여부를 확인해 주세요."
+          );
+          return;
+        } catch (shareError) {
+          if (shareError?.name === "AbortError") {
+            setAppMessage("공유를 취소했습니다.");
+            return;
+          }
+
+          if (shareError?.name !== "NotAllowedError") {
+            throw shareError;
+          }
+        }
+      }
+    }
+
+    downloadVoucherPng(blob, fileName);
+    setAppMessage(
+      "이 브라우저는 이미지 바로 공유를 지원하지 않아 PNG를 저장했습니다. 저장된 이미지를 카카오톡 대화창에 첨부해 주세요."
+    );
+  } catch (error) {
+    setAppMessage(errorText(error), true);
+  } finally {
+    button.disabled = false;
+  }
+}
 
     function renderList() {
       const tbody = document.getElementById("voucherRows");
@@ -770,6 +991,13 @@
               saveButton.disabled = false;
             }
           });
+          const shareButton = document.createElement("button");
+  shareButton.type = "button";
+  shareButton.className = "small-button secondary";
+  shareButton.textContent = "이미지 공유";
+  shareButton.addEventListener("click", () => {
+  shareVoucherImage(item, shareButton);
+});
 
           const archiveButton = document.createElement("button");
           archiveButton.type = "button";
@@ -809,7 +1037,6 @@
           });
 
           actions.append(saveButton, archiveButton);
-        }
 
         actionCell.appendChild(actions);
         tr.appendChild(actionCell);
