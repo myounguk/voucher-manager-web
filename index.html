@@ -263,9 +263,11 @@
     <section id="appPanel" hidden>
       <p class="warning">
         Excel과 웹은 실시간으로 자동 동기화되지 않습니다.
-        현재 Excel 매크로는 웹의 보관 상태를 처리하지 않으므로,
-        보관 상태의 Excel 연동이 준비되기 전에는 보관한 쿠폰을 두고
-        Excel 동기화 매크로를 실행하지 마세요.
+        웹에서 보관·복원한 내용을 Excel에 반영하려면
+        Excel에서 Firebase_클라우드자료_엑셀반영을 실행하세요.
+        Excel에서 수정한 내용을 Firebase에 반영하려면
+        Firebase_엑셀자료_클라우드반영을 실행하세요.
+        실행 전에 어느 쪽 자료를 기준으로 할지 확인하세요.
       </p>
 
       <p id="appMessage" class="message" aria-live="polite"></p>
@@ -779,7 +781,7 @@
             const confirmed = confirm(
               `${item.couponNo} 쿠폰을 보관함으로 옮길까요?\n` +
               "Firebase 자료는 삭제되지 않으며, 보관함에서 복원할 수 있습니다.\n" +
-              "현재 Excel 매크로는 보관 상태를 아직 처리하지 않습니다."
+              "Excel에도 반영하려면 Firebase_클라우드자료_엑셀반영을 실행하세요."
             );
 
             if (!confirmed) return;
